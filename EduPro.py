@@ -164,7 +164,7 @@ elif opcion == "Estudiantes":
         "Segundo de Bachillerato",
         "Tercero de Bachillerato"
     ]
-with st.container(border=True):
+    with st.container(border=True):
     with st.form("formulario_estudiante"):
         nombres = st.text_input("Nombres", autocomplete="off")
         apellidos = st.text_input("Apellidos")
