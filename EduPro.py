@@ -30,6 +30,80 @@ st.set_page_config(
     layout="wide"
 )
 
+st.markdown("""
+<style>
+
+/* Ocultar elementos visuales de Streamlit */
+#MainMenu {
+    visibility: hidden;
+}
+
+header[data-testid="stHeader"] {
+    background: transparent;
+}
+
+footer {
+    visibility: hidden;
+}
+
+[data-testid="stToolbar"] {
+    visibility: hidden;
+}
+
+/* Fondo general */
+.stApp {
+    background-color: #F3F6FA;
+}
+
+/* Área principal */
+.block-container {
+    padding-top: 2rem;
+    padding-bottom: 2rem;
+    max-width: 1200px;
+}
+
+/* Títulos */
+h1, h2, h3 {
+    color: #142B4A;
+    font-weight: 700;
+}
+
+/* Menú lateral */
+[data-testid="stSidebar"] {
+    background-color: #142B4A;
+}
+
+[data-testid="stSidebar"] * {
+    color: white;
+}
+
+/* Botones */
+.stButton > button,
+.stFormSubmitButton > button {
+    background-color: #2463A5;
+    color: white;
+    border-radius: 10px;
+    border: none;
+    padding: 10px 18px;
+    font-weight: 600;
+}
+
+/* Campos de escritura */
+.stTextInput input,
+.stNumberInput input {
+    border-radius: 8px;
+}
+
+/* Adaptación a teléfonos */
+@media (max-width: 768px) {
+    .block-container {
+        padding: 1rem;
+    }
+}
+
+</style>
+""", unsafe_allow_html=True)
+
 # Crear las tablas de la base de datos
 crear_tabla()
 crear_tabla_asistencia()
