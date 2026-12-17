@@ -1,5 +1,4 @@
 
-
 import streamlit as st
 
 from datos.estudiantes import (
@@ -30,10 +29,11 @@ st.set_page_config(
     layout="wide"
 )
 
+# DISEÑO GENERAL
 st.markdown("""
 <style>
 
-/* Ocultar elementos visuales de Streamlit */
+/* Ocultar elementos de Streamlit */
 #MainMenu {
     visibility: hidden;
 }
@@ -43,11 +43,11 @@ header[data-testid="stHeader"] {
 }
 
 footer {
-    hidden: visibility ;
+    visibility: hidden;
 }
 
 [data-testid="stToolbar"] {
-    hidden: visibility ;
+    visibility: hidden;
 }
 
 /* Fondo general */
@@ -62,10 +62,19 @@ footer {
     max-width: 1200px;
 }
 
-/* Títulos */
-h1, h2, h3, p, label, span, div {
+/* Títulos y textos */
+h1, h2, h3, p, label {
     color: #142B4A;
 }
+
+/* Tarjetas */
+[data-testid="stVerticalBlockBorderWrapper"] {
+    background-color: white;
+    border-radius: 18px;
+    border: 1px solid #E1E8F0;
+    padding: 12px;
+}
+
 /* Menú lateral */
 [data-testid="stSidebar"] {
     background-color: #142B4A;
@@ -73,6 +82,17 @@ h1, h2, h3, p, label, span, div {
 
 [data-testid="stSidebar"] * {
     color: white;
+}
+
+[data-testid="stSidebar"] [role="radiogroup"] label {
+    background: #203D60;
+    padding: 12px;
+    border-radius: 10px;
+    margin-bottom: 8px;
+}
+
+[data-testid="stSidebar"] [role="radiogroup"] label:hover {
+    background: #2463A5;
 }
 
 /* Botones */
@@ -86,9 +106,10 @@ h1, h2, h3, p, label, span, div {
     font-weight: 600;
 }
 
-/* Campos de escritura */
+/* Campos */
 .stTextInput input,
-.stNumberInput input {
+.stNumberInput input,
+.stSelectbox div[data-baseweb="select"] {
     border-radius: 8px;
 }
 
@@ -98,41 +119,23 @@ h1, h2, h3, p, label, span, div {
         padding: 1rem;
     }
 }
-/* Diseño del menú lateral */
-[data-testid="stSidebar"] {
-    background: #142B4A;
-}
 
-[data-testid="stSidebar"] h1,
-[data-testid="stSidebar"] h2,
-[data-testid="stSidebar"] p {
-    color: white !important;
-}
-
-[data-testid="stSidebar"] [role="radiogroup"] label {
-    background: #203D60;
-    padding: 12px;
-    border-radius: 10px;
-    margin-bottom: 8px;
-    color: white !important;
-}
-
-[data-testid="stSidebar"] [role="radiogroup"] label:hover {
-    background: #2463A5;
-}
 </style>
 """, unsafe_allow_html=True)
 
-# Crear las tablas de la base de datos
+
+# CREAR TABLAS
 crear_tabla()
 crear_tabla_asistencia()
 crear_tabla_calificaciones()
 
-# Encabezado
+
+# ENCABEZADO
 st.title("🎓 EduPro")
 st.write("Sistema de Gestión Docente")
 
-# Menú principal
+
+# MENÚ PRINCIPAL
 st.sidebar.title("MENÚ PRINCIPAL")
 
 opcion = st.sidebar.radio(
@@ -147,13 +150,16 @@ opcion = st.sidebar.radio(
     ]
 )
 
+
 # INICIO
 if opcion == "Inicio":
     st.header("🏠 Panel principal")
     st.write("Bienvenido a EduPro.")
 
+
 # ESTUDIANTES
 elif opcion == "Estudiantes":
+
     st.header("👨‍🎓 Registro de estudiantes")
 
     cursos = [
@@ -164,18 +170,36 @@ elif opcion == "Estudiantes":
         "Segundo de Bachillerato",
         "Tercero de Bachillerato"
     ]
+
+    # REGISTRAR ESTUDIANTE
     with st.container(border=True):
-    with st.form("formulario_estudiante"):
-        nombres = st.text_input("Nombres", autocomplete="off")
-        apellidos = st.text_input("Apellidos")
 
-        curso = st.selectbox("Curso", cursos)
-        paralelo = st.selectbox("Paralelo", ["A", "B", "C", "D"])
+        st.subheader("➕ Registrar estudiante")
 
-        guardar = st.form_submit_button("Guardar estudiante")
+        with st.form("formulario_estudiante"):
+
+            nombres = st.text_input(
+                "Nombres",
+                autocomplete="off"
+            )
+
+            apellidos = st.text_input("Apellidos")
+
+            curso = st.selectbox("Curso", cursos)
+
+            paralelo = st.selectbox(
+                "Paralelo",
+                ["A", "B", "C", "D"]
+            )
+
+            guardar = st.form_submit_button(
+                "Guardar estudiante"
+            )
 
     if guardar:
+
         if nombres.strip() and apellidos.strip():
+
             resultado = agregar_estudiante(
                 nombres.strip(),
                 apellidos.strip(),
@@ -184,87 +208,122 @@ elif opcion == "Estudiantes":
             )
 
             if resultado:
-                st.success("¡Estudiante registrado correctamente!")
+                st.success(
+                    "¡Estudiante registrado correctamente!"
+                )
                 st.rerun()
             else:
-                st.error("No se pudo registrar el estudiante.")
+                st.error(
+                    "No se pudo registrar el estudiante."
+                )
+
         else:
             st.warning("Completa todos los campos.")
 
     st.divider()
-    st.subheader("📋 Lista de estudiantes")
 
-    estudiantes = obtener_estudiantes()
+    # LISTA DE ESTUDIANTES
+    with st.container(border=True):
 
-    if estudiantes:
-        estudiante_seleccionado = st.selectbox(
-            "Selecciona un estudiante:",
-            estudiantes,
-            format_func=lambda e: f"{e[1]} {e[2]} - {e[3]} {e[4]}"
-        )
+        st.subheader("📋 Lista de estudiantes")
 
-        st.write("### ✏️ Editar estudiante")
+        estudiantes = obtener_estudiantes()
 
-        with st.form("editar_estudiante"):
-            nombres_editados = st.text_input(
-                "Nombres",
-                value=estudiante_seleccionado[1]
+        if estudiantes:
+
+            estudiante_seleccionado = st.selectbox(
+                "Selecciona un estudiante:",
+                estudiantes,
+                format_func=lambda e:
+                    f"{e[1]} {e[2]} - {e[3]} {e[4]}"
             )
 
-            apellidos_editados = st.text_input(
-                "Apellidos",
-                value=estudiante_seleccionado[2]
-            )
+            st.write("### ✏️ Editar estudiante")
 
-            curso_editado = st.selectbox(
-                "Curso",
-                cursos,
-                index=cursos.index(estudiante_seleccionado[3])
-            )
+            with st.form("editar_estudiante"):
 
-            paralelo_editado = st.selectbox(
-                "Paralelo",
-                ["A", "B", "C", "D"],
-                index=["A", "B", "C", "D"].index(
-                    estudiante_seleccionado[4]
-                )
-            )
-
-            guardar_cambios = st.form_submit_button("Guardar cambios")
-
-        if guardar_cambios:
-            if nombres_editados.strip() and apellidos_editados.strip():
-                resultado = editar_estudiante(
-                    estudiante_seleccionado[0],
-                    nombres_editados.strip(),
-                    apellidos_editados.strip(),
-                    curso_editado,
-                    paralelo_editado
+                nombres_editados = st.text_input(
+                    "Nombres",
+                    value=estudiante_seleccionado[1]
                 )
 
-                if resultado:
-                    st.success("Estudiante actualizado correctamente.")
-                    st.rerun()
+                apellidos_editados = st.text_input(
+                    "Apellidos",
+                    value=estudiante_seleccionado[2]
+                )
+
+                curso_editado = st.selectbox(
+                    "Curso",
+                    cursos,
+                    index=cursos.index(
+                        estudiante_seleccionado[3]
+                    )
+                )
+
+                paralelo_editado = st.selectbox(
+                    "Paralelo",
+                    ["A", "B", "C", "D"],
+                    index=["A", "B", "C", "D"].index(
+                        estudiante_seleccionado[4]
+                    )
+                )
+
+                guardar_cambios = st.form_submit_button(
+                    "Guardar cambios"
+                )
+
+            if guardar_cambios:
+
+                if (
+                    nombres_editados.strip()
+                    and apellidos_editados.strip()
+                ):
+
+                    resultado = editar_estudiante(
+                        estudiante_seleccionado[0],
+                        nombres_editados.strip(),
+                        apellidos_editados.strip(),
+                        curso_editado,
+                        paralelo_editado
+                    )
+
+                    if resultado:
+                        st.success(
+                            "Estudiante actualizado correctamente."
+                        )
+                        st.rerun()
+                    else:
+                        st.error(
+                            "No se pudieron guardar los cambios."
+                        )
+
                 else:
-                    st.error("No se pudieron guardar los cambios.")
-            else:
-                st.warning("Completa todos los campos.")
+                    st.warning("Completa todos los campos.")
 
-        if st.button("🗑️ Eliminar estudiante"):
-            eliminar_estudiante(estudiante_seleccionado[0])
-            st.success("Estudiante eliminado.")
-            st.rerun()
+            if st.button("🗑️ Eliminar estudiante"):
 
-    else:
-        st.info("Todavía no hay estudiantes registrados.")
+                eliminar_estudiante(
+                    estudiante_seleccionado[0]
+                )
+
+                st.success("Estudiante eliminado.")
+                st.rerun()
+
+        else:
+            st.info(
+                "Todavía no hay estudiantes registrados."
+            )
+
 
 # ASISTENCIA
 elif opcion == "Asistencia":
+
     st.header("📅 Control de asistencia")
 
     estudiantes = obtener_estudiantes()
 
     if estudiantes:
+
         cursos = [
             "Primero", "Segundo", "Tercero",
             "Cuarto", "Quinto", "Sexto",
@@ -274,14 +333,19 @@ elif opcion == "Asistencia":
             "Tercero de Bachillerato"
         ]
 
-        curso = st.selectbox("Selecciona el curso:", cursos)
+        curso = st.selectbox(
+            "Selecciona el curso:",
+            cursos
+        )
 
         paralelo = st.selectbox(
             "Selecciona el paralelo:",
             ["A", "B", "C", "D"]
         )
 
-        fecha = st.date_input("Fecha de asistencia")
+        fecha = st.date_input(
+            "Fecha de asistencia"
+        )
 
         grupo = [
             e for e in estudiantes
@@ -289,19 +353,32 @@ elif opcion == "Asistencia":
         ]
 
         if grupo:
-            st.subheader(f"Lista de {curso} - {paralelo}")
 
-            estados = ["Presente", "Ausente", "Atrasado"]
+            st.subheader(
+                f"Lista de {curso} - {paralelo}"
+            )
+
+            estados = [
+                "Presente",
+                "Ausente",
+                "Atrasado"
+            ]
 
             with st.form("formulario_asistencia"):
+
                 registros = {}
 
                 for estudiante in grupo:
-                    nombre = f"{estudiante[1]} {estudiante[2]}"
 
-                    estado_actual = obtener_asistencia_estudiante(
-                        estudiante[0],
-                        str(fecha)
+                    nombre = (
+                        f"{estudiante[1]} {estudiante[2]}"
+                    )
+
+                    estado_actual = (
+                        obtener_asistencia_estudiante(
+                            estudiante[0],
+                            str(fecha)
+                        )
                     )
 
                     registros[estudiante[0]] = st.selectbox(
@@ -311,20 +388,28 @@ elif opcion == "Asistencia":
                         key=f"asistencia_{estudiante[0]}_{fecha}"
                     )
 
-                guardar = st.form_submit_button("Guardar asistencia")
+                guardar = st.form_submit_button(
+                    "Guardar asistencia"
+                )
 
             if guardar:
+
                 for estudiante_id, estado in registros.items():
+
                     guardar_asistencia(
                         estudiante_id,
                         str(fecha),
                         estado
                     )
 
-                st.success("¡Asistencia guardada correctamente!")
+                st.success(
+                    "¡Asistencia guardada correctamente!"
+                )
+
                 st.rerun()
 
             st.divider()
+
             st.subheader("📖 Historial de asistencia")
 
             fecha_historial = st.date_input(
@@ -332,14 +417,18 @@ elif opcion == "Asistencia":
                 key="fecha_historial"
             )
 
-            historial = obtener_asistencias(str(fecha_historial))
+            historial = obtener_asistencias(
+                str(fecha_historial)
+            )
 
             if historial:
+
                 st.dataframe(
                     historial,
                     hide_index=True,
                     use_container_width=True
                 )
+
             else:
                 st.info(
                     "No hay asistencias registradas para esta fecha."
@@ -356,11 +445,13 @@ elif opcion == "Asistencia":
 
 # CALIFICACIONES
 elif opcion == "Calificaciones":
+
     st.header("📚 Registro de calificaciones")
 
     estudiantes = obtener_estudiantes()
 
     if estudiantes:
+
         cursos = [
             "Primero", "Segundo", "Tercero",
             "Cuarto", "Quinto", "Sexto",
@@ -405,6 +496,7 @@ elif opcion == "Calificaciones":
         ]
 
         if grupo:
+
             estudiante = st.selectbox(
                 "Selecciona al estudiante:",
                 grupo,
@@ -427,6 +519,7 @@ elif opcion == "Calificaciones":
             )
 
             st.divider()
+
             st.subheader("📝 Registrar actividad")
 
             categoria = st.selectbox(
@@ -449,7 +542,9 @@ elif opcion == "Calificaciones":
             )
 
             if st.button("💾 Guardar actividad"):
+
                 if actividad.strip():
+
                     guardar_calificacion(
                         estudiante[0],
                         materia,
@@ -459,12 +554,19 @@ elif opcion == "Calificaciones":
                         nota
                     )
 
-                    st.success("¡Actividad guardada correctamente!")
+                    st.success(
+                        "¡Actividad guardada correctamente!"
+                    )
+
                     st.rerun()
+
                 else:
-                    st.warning("Escribe el nombre de la actividad.")
+                    st.warning(
+                        "Escribe el nombre de la actividad."
+                    )
 
             st.divider()
+
             st.subheader("📋 Actividades registradas")
 
             notas_guardadas = obtener_calificaciones(
@@ -482,7 +584,8 @@ elif opcion == "Calificaciones":
                             "Actividad": act,
                             "Nota": nota
                         }
-                        for id_nota, cat, act, nota in notas_guardadas
+                        for id_nota, cat, act, nota
+                        in notas_guardadas
                     ],
                     hide_index=True,
                     use_container_width=True
@@ -500,27 +603,40 @@ elif opcion == "Calificaciones":
                 )
 
                 if st.button("Eliminar calificación"):
-                    eliminar_calificacion(actividad_eliminar[0])
-                    st.success("Actividad eliminada correctamente.")
+
+                    eliminar_calificacion(
+                        actividad_eliminar[0]
+                    )
+
+                    st.success(
+                        "Actividad eliminada correctamente."
+                    )
+
                     st.rerun()
 
             else:
-                st.info("Todavía no hay actividades registradas.")
+                st.info(
+                    "Todavía no hay actividades registradas."
+                )
 
             st.divider()
+
             st.subheader("📊 Promedio por categorías")
 
             promedios = {}
 
             for cat, porcentaje in categorias.items():
+
                 notas_categoria = [
                     n[3] for n in notas_guardadas
                     if n[1] == cat
                 ]
 
                 if notas_categoria:
+
                     promedio_categoria = (
-                        sum(notas_categoria) / len(notas_categoria)
+                        sum(notas_categoria)
+                        / len(notas_categoria)
                     )
 
                     promedios[cat] = promedio_categoria
@@ -529,13 +645,16 @@ elif opcion == "Calificaciones":
                         f"**{cat} ({porcentaje * 100:.0f}%):** "
                         f"{promedio_categoria:.2f}/10"
                     )
+
                 else:
+
                     st.write(
                         f"**{cat} ({porcentaje * 100:.0f}%):** "
                         "Pendiente"
                     )
 
             st.divider()
+
             st.subheader("🎓 Nota final del trimestre")
 
             if len(promedios) == len(categorias):
@@ -551,6 +670,7 @@ elif opcion == "Calificaciones":
                 )
 
             else:
+
                 faltantes = [
                     cat for cat in categorias
                     if cat not in promedios
@@ -562,10 +682,12 @@ elif opcion == "Calificaciones":
                 )
 
                 st.write("Categorías pendientes:")
+
                 for cat in faltantes:
                     st.write(f"- {cat}")
 
         else:
+
             st.info(
                 "No hay estudiantes registrados en este curso y paralelo."
             )
@@ -576,10 +698,19 @@ elif opcion == "Calificaciones":
 
 # HORARIOS
 elif opcion == "Horarios":
+
     st.header("🕒 Horarios")
-    st.info("Próximamente construiremos este módulo.")
+
+    st.info(
+        "Próximamente construiremos este módulo."
+    )
+
 
 # REPORTES
 elif opcion == "Reportes":
+
     st.header("📊 Reportes")
-    st.info("Próximamente construiremos este módulo.")
+
+    st.info(
+        "Próximamente construiremos este módulo."
+    )
