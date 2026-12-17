@@ -48,7 +48,13 @@ st.markdown("""
 }
 
 header[data-testid="stHeader"] {
-    background: transparent;
+    background: #142B4A !important;
+}
+
+header[data-testid="stHeader"] button svg {
+    color: white !important;
+    stroke: white !important;
+    opacity: 1 !important;
 }
 
 footer {
