@@ -63,11 +63,9 @@ footer {
 }
 
 /* Títulos */
-h1, h2, h3 {
+h1, h2, h3, p, label, span, div {
     color: #142B4A;
-    font-weight: 700;
 }
-
 /* Menú lateral */
 [data-testid="stSidebar"] {
     background-color: #142B4A;
