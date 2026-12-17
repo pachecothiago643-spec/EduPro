@@ -32,37 +32,27 @@ st.set_page_config(
 # DISEÑO GENERAL
 st.markdown("""
 <style>
-/* Flecha del menú lateral */
+/* Botón para abrir el menú lateral */
+button[data-testid="stSidebarCollapsedControl"],
 [data-testid="stSidebarCollapsedControl"] {
-    opacity: 1 !important;
-    visibility: visible !important;
-    z-index: 999999 !important;
-}
-
-[data-testid="stSidebarCollapsedControl"] button {
-    background: #2463A5 !important;
+    background-color: #2463A5 !important;
     color: white !important;
     opacity: 1 !important;
-    width: 55px !important;
-    height: 55px !important;
-    min-width: 55px !important;
+    visibility: visible !important;
     border: 2px solid #142B4A !important;
     border-radius: 12px !important;
+    min-width: 55px !important;
+    min-height: 55px !important;
     box-shadow: 0 3px 8px rgba(0,0,0,0.3) !important;
 }
 
+button[data-testid="stSidebarCollapsedControl"] svg,
 [data-testid="stSidebarCollapsedControl"] svg {
-    width: 32px !important;
-    height: 32px !important;
     color: white !important;
+    stroke: white !important;
     opacity: 1 !important;
-    stroke: white !important;
-}
-[data-testid="stSidebarCollapsedControl"] button svg {
-    width: 28px !important;
-    height: 28px !important;
-    color: white !important;
-    stroke: white !important;
+    width: 30px !important;
+    height: 30px !important;
 }
 #MainMenu {
     display: none;
