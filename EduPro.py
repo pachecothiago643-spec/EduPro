@@ -43,11 +43,11 @@ header[data-testid="stHeader"] {
 }
 
 footer {
-    visibility: hidden;
+    hidden: visibility ;
 }
 
 [data-testid="stToolbar"] {
-    visibility: hidden;
+    hidden: visibility ;
 }
 
 /* Fondo general */
