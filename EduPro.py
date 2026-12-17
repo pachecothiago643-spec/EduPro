@@ -32,27 +32,10 @@ st.set_page_config(
 # DISEÑO GENERAL
 st.markdown("""
 <style>
-/* Botón para abrir el menú lateral */
-button[data-testid="stSidebarCollapsedControl"],
-[data-testid="stSidebarCollapsedControl"] {
-    background-color: #2463A5 !important;
-    color: white !important;
+header[data-testid="stHeader"] button svg {
+    color: #2463A5 !important;
+    stroke: #2463A5 !important;
     opacity: 1 !important;
-    visibility: visible !important;
-    border: 2px solid #142B4A !important;
-    border-radius: 12px !important;
-    min-width: 55px !important;
-    min-height: 55px !important;
-    box-shadow: 0 3px 8px rgba(0,0,0,0.3) !important;
-}
-
-button[data-testid="stSidebarCollapsedControl"] svg,
-[data-testid="stSidebarCollapsedControl"] svg {
-    color: white !important;
-    stroke: white !important;
-    opacity: 1 !important;
-    width: 30px !important;
-    height: 30px !important;
 }
 #MainMenu {
     display: none;
