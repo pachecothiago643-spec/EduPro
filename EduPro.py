@@ -45,9 +45,16 @@ footer {
 }
 
 [data-testid="stToolbar"] {
-    display: none;
+    visibility: visible !important;
+    display: flex !important;
 }
 
+[data-testid="stSidebarCollapsedControl"] {
+    visibility: visible !important;
+    display: flex !important;
+    opacity: 1 !important;
+    color: #142B4A !important;
+}
 .stApp {
     background-color: #F3F6FA;
 }
