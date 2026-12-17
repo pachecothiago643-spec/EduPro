@@ -32,6 +32,23 @@ st.set_page_config(
 # DISEÑO GENERAL
 st.markdown("""
 <style>
+/* Flecha para abrir el menú */
+[data-testid="stSidebarCollapsedControl"] button {
+    background-color: #2463A5 !important;
+    color: white !important;
+    border: 2px solid #142B4A !important;
+    border-radius: 10px !important;
+    width: 48px !important;
+    height: 48px !important;
+    box-shadow: 0 3px 8px rgba(0,0,0,0.25);
+}
+
+[data-testid="stSidebarCollapsedControl"] button svg {
+    width: 28px !important;
+    height: 28px !important;
+    color: white !important;
+    stroke: white !important;
+}
 #MainMenu {
     display: none;
 }
