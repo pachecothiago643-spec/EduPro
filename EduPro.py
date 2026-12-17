@@ -32,10 +32,8 @@ st.set_page_config(
 # DISEÑO GENERAL
 st.markdown("""
 <style>
-
-/* Ocultar elementos de Streamlit */
 #MainMenu {
-    visibility: hidden;
+    display: none;
 }
 
 header[data-testid="stHeader"] {
@@ -43,36 +41,30 @@ header[data-testid="stHeader"] {
 }
 
 footer {
-    visibility: hidden;
+    display: none;
 }
 
 [data-testid="stToolbar"] {
-    visibility: hidden;
+    display: none;
 }
 
-/* Fondo general */
 .stApp {
     background-color: #F3F6FA;
 }
 
-/* Área principal */
 .block-container {
     padding-top: 2rem;
     padding-bottom: 2rem;
     max-width: 1200px;
 }
 
-/* Títulos y textos */
-h1, h2, h3, p, label {
-    color: #142B4A;
-}
-
-/* Tarjetas */
-[data-testid="stVerticalBlockBorderWrapper"] {
-    background-color: white;
-    border-radius: 18px;
-    border: 1px solid #E1E8F0;
-    padding: 12px;
+/* Textos principales */
+.stApp h1,
+.stApp h2,
+.stApp h3,
+.stApp p,
+.stApp label {
+    color: #142B4A !important;
 }
 
 /* Menú lateral */
@@ -80,8 +72,11 @@ h1, h2, h3, p, label {
     background-color: #142B4A;
 }
 
-[data-testid="stSidebar"] * {
-    color: white;
+[data-testid="stSidebar"] h1,
+[data-testid="stSidebar"] h2,
+[data-testid="stSidebar"] p,
+[data-testid="stSidebar"] label {
+    color: white !important;
 }
 
 [data-testid="stSidebar"] [role="radiogroup"] label {
@@ -89,6 +84,7 @@ h1, h2, h3, p, label {
     padding: 12px;
     border-radius: 10px;
     margin-bottom: 8px;
+    color: white !important;
 }
 
 [data-testid="stSidebar"] [role="radiogroup"] label:hover {
@@ -99,7 +95,7 @@ h1, h2, h3, p, label {
 .stButton > button,
 .stFormSubmitButton > button {
     background-color: #2463A5;
-    color: white;
+    color: white !important;
     border-radius: 10px;
     border: none;
     padding: 10px 18px;
@@ -108,22 +104,17 @@ h1, h2, h3, p, label {
 
 /* Campos */
 .stTextInput input,
-.stNumberInput input,
-.stSelectbox div[data-baseweb="select"] {
+.stNumberInput input {
     border-radius: 8px;
 }
 
-/* Adaptación a teléfonos */
 @media (max-width: 768px) {
     .block-container {
         padding: 1rem;
     }
 }
-
 </style>
 """, unsafe_allow_html=True)
-
-
 # CREAR TABLAS
 crear_tabla()
 crear_tabla_asistencia()
