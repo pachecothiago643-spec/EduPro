@@ -98,7 +98,28 @@ h1, h2, h3, p, label, span, div {
         padding: 1rem;
     }
 }
+/* Diseño del menú lateral */
+[data-testid="stSidebar"] {
+    background: #142B4A;
+}
 
+[data-testid="stSidebar"] h1,
+[data-testid="stSidebar"] h2,
+[data-testid="stSidebar"] p {
+    color: white !important;
+}
+
+[data-testid="stSidebar"] [role="radiogroup"] label {
+    background: #203D60;
+    padding: 12px;
+    border-radius: 10px;
+    margin-bottom: 8px;
+    color: white !important;
+}
+
+[data-testid="stSidebar"] [role="radiogroup"] label:hover {
+    background: #2463A5;
+}
 </style>
 """, unsafe_allow_html=True)
 
