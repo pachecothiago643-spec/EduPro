@@ -32,8 +32,14 @@ st.set_page_config(
 # DISEÑO GENERAL
 st.markdown("""
 <style>
-header[data-testid="stHeader"] button svg {
+[data-testid="stSidebarCollapsedControl"] button {
     color: #2463A5 !important;
+}
+
+[data-testid="stSidebarCollapsedControl"] button svg,
+[data-testid="stSidebarCollapsedControl"] button svg path {
+    color: #2463A5 !important;
+    fill: #2463A5 !important;
     stroke: #2463A5 !important;
     opacity: 1 !important;
 }
